@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Subtle movement to keep the first viewport alive without visual clutter. */
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(22px, -18px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  opacity: 0.34;
+  animation: drift 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bg-orb-a {
+  top: -90px;
+  right: -60px;
+  width: 360px;
+  height: 360px;
+  background: #2563eb;
+}
+
+.bg-orb-b {
+  bottom: -110px;
+  left: -90px;
+  width: 420px;
+  height: 420px;
+  background: #0ea5e9;
+  animation-delay: -3s;
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: rise 700ms ease forwards;
+}
+
+.fade-in-up:nth-of-type(2) {
+  animation-delay: 90ms;
+}
+
+.fade-in-up:nth-of-type(3) {
+  animation-delay: 170ms;
+}
+
+.fade-in-up:nth-of-type(4) {
+  animation-delay: 250ms;
+}
